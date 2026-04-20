@@ -1,1 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Living God Music | Pro</title>
+  <style>
+    body { font-family: Arial; margin: 0; background: #0f172a; color: #e5e7eb; }
+    header { background: #020617; padding: 15px; text-align: center; font-size: 22px; }
+    .container { display: flex; height: 100vh; }
+    .sidebar { width: 30%; background: #020617; padding: 15px; overflow-y: auto; }
+    .content { width: 70%; padding: 20px; }
+    .song { display: flex; gap: 10px; padding: 10px; margin-bottom: 10px; background: #1e293b; cursor: pointer; border-radius: 8px; }
+    .song img { width: 80px; border-radius: 6px; }
+    .song:hover { background: #334155; }
+    input { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 6px; border: none; }
+    iframe { width: 100%; height: 320px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header>Living God Music 🎵</header>
+
+  <div class="container">
+    <div class="sidebar">
+      <input type="text" id="search" placeholder="Search songs..." />
+      <div id="songList"></div>
+    </div>
+
+    <div class="content">
+      <h2 id="title">Select a song</h2>
+      <iframe id="player" src=""></iframe>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    const songs = [
+      { title: "At The Cross I Am Found", id: "rzwQsdnFLXA" },
+      { title: "Thank You Lord", id: "_jdcTk6Ja6I" },
+      { title: "You Heal Me", id: "pZ6myLUja_o" },
+      { title: "Jesus Is My Strength", id: "NhcB0GEZJZ0" },
+      { title: "Jesus Is My Strength Vol.2", id: "3tMV-GBaNn4" },
+      { title: "Jesus, Make Me Whole", id: "rOwbReZrYkk" },
+      { title: "God of Mercy", id: "Lt6YKq0uYf0" },
+      { title: "Come On and Praise the Lord", id: "Am8h1P27eMk" },
+      { title: "Spirit & Truth Worship", id: "YDNeCboAalw" }
+    ];
+
+    const list = document.getElementById("songList");
+    const player = document.getElementById("player");
+    const title = document.getElementById("title");
+    const search = document.getElementById("search");
+
+    let currentIndex = 0;
+
+    function renderSongs(filter = "") {
+      list.innerHTML = "";
+      songs
+        .filter(s => s.title.toLowerCase().includes(filter.toLowerCase()))
+        .forEach((song, index) => {
+          const div = document.createElement("div");
+          div.className = "song";
+          div.innerHTML = `
+            <img src="https://img.youtube.com/vi/${song.id}/0.jpg" />
+            <span>${song.title}</span>
+          `;
+          div.onclick = () => playSong(index);
+          list.appendChild(div);
+        });
+    }
+
+    function playSong(index) {
+      currentIndex = index;
+      const song = songs[index];
+      title.innerText = song.title;
+      player.src = `https://www.youtube.com/embed/${song.id}?autoplay=1`;
+    }
+
+    search.addEventListener("input", (e) => renderSongs(e.target.value));
+
+    renderSongs();
+  </script>
+</body>
+</html>
 
